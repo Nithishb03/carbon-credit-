@@ -35,6 +35,7 @@ ort_session = ort.InferenceSession("carbon_validator.onnx")
 input_name = ort_session.get_inputs()[0].name
 
 def calculate_carbon_credits(csv_path, existing_wallet_credits, emission_factor=0.82):
+    """Calculates carbon offset metrics and updated wallet credits based on power consumption data read from a CSV file and existing wallet credits."""
     df = pd.read_csv(csv_path)
     df = df.dropna()
 
@@ -75,6 +76,7 @@ def resolve_csv_path_for_audit(data_item, report_hash):
     return csv_path
 
 def print_carbon_credit_audit_report(results):
+    """Prints a formatted carbon credit audit report table and highlights the new credits earned."""
     print("\n========== CARBON CREDIT AUDIT REPORT ==========\n")
 
     label_width = max(len(key) for key in results.keys())
@@ -100,6 +102,7 @@ def print_carbon_credit_audit_report(results):
     print("================================================\n")
 
 def publish_carbon_credit_audit(report_hash, results):
+    """Sends an HTTP POST request to publish the carbon credit audit payload to the frontend dashboard."""
     payload = {
         "status": "approved",
         "report_hash": report_hash,
@@ -114,6 +117,7 @@ def publish_carbon_credit_audit(report_hash, results):
         print(f"Could not publish audit report to frontend dashboard: {exc}")
 
 def clear_carbon_credit_audit(report_hash):
+    """Sends a POST request to the local server to clear the frontend audit dashboard with a rejected status and timestamp for the specified report hash."""
     payload = {
         "status": "rejected",
         "report_hash": report_hash,
@@ -128,6 +132,7 @@ def clear_carbon_credit_audit(report_hash):
         print(f"Could not clear frontend audit dashboard: {exc}")
 
 def wait_for_operator(message):
+    """Pauses execution and waits for user input if human approval is required."""
     if HUMAN_APPROVAL_REQUIRED:
         input(message)
 
