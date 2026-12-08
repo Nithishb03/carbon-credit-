@@ -11,6 +11,7 @@ from sklearn.metrics import classification_report, confusion_matrix
 # 1. THE NEURAL NETWORK ARCHITECTURE
 # ---------------------------------------------------------
 class CarbonValidatorMLP(nn.Module):
+    """A PyTorch neural network module structured as a relatively shallow multi-layer perceptron with linear and ReLU activation layers designed to output raw logits for carbon validation."""
     def __init__(self, input_dim):
         super(CarbonValidatorMLP, self).__init__()
         # We keep the network relatively shallow to ensure low Gas/Compute costs 
@@ -24,12 +25,14 @@ class CarbonValidatorMLP(nn.Module):
         )
 
     def forward(self, x):
+        """Performs the forward pass for the CarbonValidatorMLP class by passing the input tensor through the sequential network layers and returning the resulting tensor."""
         return self.network(x)
 
 # ---------------------------------------------------------
 # 2. DATA LOADING & PREPROCESSING
 # ---------------------------------------------------------
 def train_validator_model(dataset_path="carbon_100k_ctgan.csv", onnx_output="carbon_validator.onnx"):
+    """Loads a CSV dataset, performs feature extraction, data splitting, and scaling, trains a CarbonValidatorMLP model using weighted binary cross-entropy loss and the Adam optimizer, evaluates the model performance, exports the model to an ONNX file, and saves the StandardScaler mean and scale parameters to disk."""
     print(f"Loading 100k Dataset from {dataset_path}...")
     df = pd.read_csv(dataset_path)
 
