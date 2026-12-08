@@ -5,12 +5,39 @@ import inspect
 from pathlib import Path
 
 async def safe_ezkl(func, *args, **kwargs):
+    """Asynchronously calls a given callable with provided arguments and returns its result, awaiting the result first if it is awaitable.
+
+    Parameters:
+    - func: The callable to invoke.
+    - *args: Positional arguments forwarded to func.
+    - **kwargs: Keyword arguments forwarded to func.
+
+    Returns:
+    - The direct result of func(*args, **kwargs), or the awaited value if the result is an awaitable object.
+
+    Side Effects:
+    - Calls func with the supplied arguments.
+    """
     result = func(*args, **kwargs)
     if inspect.isawaitable(result):
         return await result
     return result
 
 async def finalize():
+    """Asynchronously executes the EZKL setup and EVM verifier contract generation using absolute paths derived from an 'ezkl_artifacts' subdirectory in the current working directory.
+
+    Parameters:
+    - None.
+
+    Returns:
+    - None.
+
+    Side Effects:
+    - Prints status and verification messages to standard output.
+    - Checks whether 'circuit.json' and 'kzg.srs' exist at expected paths and prints warnings if they are missing.
+    - Invokes safe_ezkl to run ezkl.setup with circuit, vk, pk, and srs path arguments.
+    - Invokes safe_ezkl to run ezkl.create_evm_verifier with vk, srs_path, settings_path, sol_code_path, and abi_path arguments.
+    """
     # 1. Force STRICT Absolute Paths to prevent Windows/Rust pathing desync
     cwd = os.path.abspath(os.getcwd())
     artifact_dir = Path(cwd) / "ezkl_artifacts"
