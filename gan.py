@@ -3,6 +3,17 @@ import pandas as pd
 import numpy as np
 
 def synthesize_100k_ctgan(seed_path="carbon_seed_data.csv", output_path="carbon_100k_ctgan.csv"):
+    """Synthesizes a 100,000-row tabular dataset using a Conditional Tabular GAN (CTGAN) trained on seed data. The function trains the model, samples synthetic rows, ensures a distribution of exactly 85,000 normal rows (label 0) and 15,000 anomaly rows (label 1), cleans sensor column ranges and precision, and writes the output to a CSV file.
+
+    Parameters:
+    - seed_path (str): File path to the seed CSV data used to train the CTGAN. Defaults to 'carbon_seed_data.csv'.
+    - output_path (str): File path where the final synthesized CSV dataset will be saved. Defaults to 'carbon_100k_ctgan.csv'.
+
+    Side Effects:
+    - Reads data from the specified seed_path.
+    - Prints progress and status information to standard output.
+    - Writes a CSV file containing the finalized synthetic data to output_path.
+    """
     print(f"Loading seed data from {seed_path}...")
     df_seed = pd.read_csv(seed_path)
     
