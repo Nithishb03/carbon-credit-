@@ -21,6 +21,7 @@ class SimpleCarbonValidator(nn.Module):
         )
 
     def forward(self, x):
+        """Defines the forward pass for the SimpleCarbonValidator module by passing the input tensor through the sequential neural network layers and returning the output logit."""
         return self.network(x)
 
 
