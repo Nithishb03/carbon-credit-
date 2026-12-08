@@ -54,6 +54,17 @@ input_name = ort_session.get_inputs()[0].name
 
 # --- 3. THE MACHINE LEARNING BRIDGE ---
 def run_ml_inference(payload):
+    """Performs machine learning inference on sensor data to detect anomalies.
+
+    Parameters:
+    - payload: A dictionary containing the keys 'power_kwh', 'vibration_hz', 'temp_c', 'humidity_pct', 'gps_lat', and 'gps_long'.
+
+    Returns:
+    - A tuple where the first element is a boolean indicating whether the operation is considered normal (True) or fraudulent (False), and the second element is an integer representing the calculated CO2 emission value (500 if normal, 0 if fraud is detected).
+
+    Side effects:
+    - Prints ingestion details and anomaly detection results to standard output.
+    """
     print(f"\n ML Ingesting Data: Power={payload['power_kwh']}kWh, Vib={payload['vibration_hz']}Hz")
     
     # 1. Format the 6 features exactly as the model expects
@@ -86,6 +97,21 @@ def run_ml_inference(payload):
 
 # --- 4. THE BLOCKCHAIN EXECUTION ---
 def submit_to_blockchain(is_valid, expected_co2):
+    """Submits a validation transaction for an enterprise to the staking smart contract on the blockchain.
+
+    Parameters:
+    - is_valid: A boolean flag indicating whether the validation passed, used to determine the proof bytes (b'\\x01' if True, b'\\x00' if False).
+    - expected_co2: An integer representing the calculated CO2 emission value to submit.
+
+    Returns:
+    - None.
+
+    Side effects:
+    - Builds and sends a blockchain transaction from the validator address to the staking contract via Web3.
+    - Waits for the transaction receipt.
+    - Queries the updated enterprise state from the smart contract.
+    - Prints transaction progress, block number, transaction hash, and enterprise state to standard output.
+    """
     proof = b'\x01' if is_valid else b'\x00'
     pub_inputs = [] 
     
