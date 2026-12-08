@@ -3,6 +3,7 @@ import pandas as pd
 from datetime import datetime, timedelta
 
 def generate_5k_seed_dataset(output_file="carbon_seed_data.csv"):
+    """Generates a synthetic 5,000-row seed dataset containing normal and anomaly records using multivariate normal distributions, and exports the data to a CSV file. Returns the generated dataset as a pandas DataFrame."""
     print("Initializing Vectorized Gaussian Copula Generator for 5K Seed...")
     
     n_total = 5000
