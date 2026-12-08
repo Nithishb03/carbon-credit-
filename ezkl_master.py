@@ -9,12 +9,14 @@ import numpy as np
 # --- THE SMART WRAPPER ---
 # Automatically handles both sync and async EZKL functions based on your installed version
 async def safe_ezkl(func, *args, **kwargs):
+    """An asynchronous wrapper function that executes a given function with provided arguments and keyword arguments. If the result is awaitable, it awaits the result before returning it; otherwise, it returns the result directly."""
     result = func(*args, **kwargs)
     if inspect.isawaitable(result):
         return await result
     return result
 
 async def generate_zk_pipeline():
+    """An asynchronous function that executes a master zero-knowledge SNARK pipeline. It prepares input data from a CSV file if it does not exist, generates and calibrates circuit settings, verifies or downloads the SRS, compiles the circuit, generates a witness, and runs setup strategies to generate verification and proving keys."""
     # --- File Paths ---
     model_path = "carbon_validator.ezkl.onnx"
     compiled_circuit_path = "circuit.json"
