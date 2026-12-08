@@ -12,6 +12,15 @@ if hasattr(sys.stderr, "reconfigure"):
 
 
 async def generate_srs():
+    """Asynchronously generates an SRS (structured reference string) file using ezkl.
+
+    The function takes no arguments and returns None. It performs the following operations:
+    - Ensures the "ezkl_artifacts" directory exists, creating it if necessary.
+    - Determines the path to "settings.json" by checking "ezkl_artifacts/settings.json", falling back to "settings.json" in the current directory if not found.
+    - Reads the settings file to extract the "logrows" configuration value.
+    - Prints status messages to standard output.
+    - Calls `ezkl.get_srs` asynchronously with the target path "ezkl_artifacts/kzg.srs" and the resolved settings path.
+    """
     artifact_dir = Path("ezkl_artifacts")
     artifact_dir.mkdir(exist_ok=True)
 
